@@ -1,0 +1,16 @@
+title = "Gitleaks config for openai-cookbook"
+
+[extend]
+# Use the default gitleaks rule set, then apply allowlists below.
+useDefault = true
+
+[allowlist]
+description = "Clearly safe false positives only"
+paths = [
+  # Scientific corpus text triggers generic-api-key on phrases like gene names.
+  '''examples/data/scifact_corpus\.jsonl''',
+]
+regexes = [
+  # Documented placeholder value in an example .env file (not a real key).
+  '''(?i)sk-proj-1234567890''',
+]
